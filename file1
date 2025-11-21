@@ -1,0 +1,103 @@
+[200~# ------------------------------------------------------------
+# Python Recursion Demonstration Program
+# Detailed, structured, and expanded to approximately 100 lines
+# ------------------------------------------------------------
+
+# Function 1: Factorial using recursion
+def factorial(n):
+    # Base case
+    if n <= 1:
+        return 1
+    # Recursive case
+    return n * factorial(n - 1)
+
+
+# Function 2: Fibonacci using recursion
+def fibonacci(n):
+    # Base cases
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
+    # Recursive call
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+
+# Function 3: Sum of digits using recursion
+def sum_of_digits(n):
+    # Convert negative to positive (safety)
+    n = abs(n)
+    # Base case
+    if n < 10:
+        return n
+    # Recursive case
+    return n % 10 + sum_of_digits(n // 10)
+
+
+# Function 4: Reverse string using recursion
+def reverse_string(s):
+    # Base case
+    if len(s) == 0:
+        return s
+    # Recursive case
+    return reverse_string(s[1:]) + s[0]
+
+
+# Display menu
+def show_menu():
+    print("-" * 50)
+    print(" RECURSION PROGRAM MENU ".center(50))
+    print("-" * 50)
+    print("1. Calculate Factorial")
+    print("2. Generate Fibonacci")
+    print("3. Sum of Digits")
+    print("4. Reverse a String")
+    print("5. Exit")
+    print("-" * 50)
+
+
+# Process user selection
+def process_choice(choice):
+    if choice == 1:
+        n = int(input("Enter a number: "))
+        print(f"Factorial of {n} is: {factorial(n)}")
+
+    elif choice == 2:
+        n = int(input("Enter number of terms: "))
+        print("Fibonacci sequence:")
+        for i in range(n):
+            print(fibonacci(i), end=" ")
+        print()
+
+    elif choice == 3:
+        n = int(input("Enter a number: "))
+        print(f"Sum of digits of {n} is: {sum_of_digits(n)}")
+
+    elif choice == 4:
+        s = input("Enter a string: ")
+        print(f"Reversed string: {reverse_string(s)}")
+
+    elif choice == 5:
+        print("Exiting program...")
+        exit()
+
+    else:
+        print("Invalid choice. Please select a valid option.")
+
+
+# Main program loop
+def main():
+    while True:
+        show_menu()            # Display options
+        try:
+            choice = int(input("Enter your choice: "))
+            process_choice(choice)
+        except ValueError:
+            print("Please enter a valid numeric option.")
+        print()  # Blank line for readability
+
+
+# Program entry point
+if __name__ == "__main__":
+    main()
+
